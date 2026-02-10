@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>🧧 BỐC THĂM MỪNG TUỔI ĐẦU NĂM - iNET</title>
+    
+    <style>
+        html {
+            overflow-x: hidden;
+            overflow-y: auto;
+            height: 100%;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch; /* iOS smooth scroll */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 50%, #991b1b 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            /* REMOVED: overflow: hidden; */
+            overflow-x: hidden; /* Only prevent horizontal scroll */
+            overflow-y: auto; /* Allow vertical scroll */
+            position: relative;
+            -webkit-overflow-scrolling: touch; /* iOS smooth scroll */
+        }
+
+        /* Sparkles Background */
+        .sparkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden; /* Keep sparkles contained */
+        }
+
+        .sparkle {
+            position: absolute;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-60px) rotate(180deg); opacity: 1; }
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            max-width: 450px;
+            width: 100%;
+            padding: 32px 28px;
+            border: 8px solid #eab308;
+            position: relative;
+            z-index: 10;
+            animation: glow 3s infinite;
+            /* Allow scrolling within container if needed */
+            max-height: 95vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch; /* iOS smooth scroll */
+        }
+
+        /* Custom scrollbar for container */
+        .game-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .game-container::-webkit-scrollbar-track {
+            background: #fef3c7;
+            border-radius: 10px;
+        }
+
+        .game-container::-webkit-scrollbar-thumb {
+            background: #eab308;
+            border-radius: 10px;
+        }
+
+        .game-container::-webkit-scrollbar-thumb:hover {
+            background: #dc2626;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 30px rgba(234, 179, 8, 0.5), 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+            50% { box-shadow: 0 0 50px rgba(234, 179, 8, 0.8), 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-badge {
+            display: inline-block;
+            background: linear-gradient(to right, #2563eb, #0891b2);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 9999px;
+            font-weight: bold;
+            font-size: 22px;
+            box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .logo-badge:hover {
+            transform: scale(1.05);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .title {
+            font-size: 26px;
+            font-weight: bold;
+            color: #b91c1c;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            color: #dc2626;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        /* === FIX #1: INSTRUCTION BOX === */
+        .tree-instruction {
+            text-align: center;
+            background: rgba(254, 243, 199, 0.8);
+            padding: 16px;
+            border-radius: 12px;
+            border: 3px dashed #eab308;
+            margin-bottom: 20px;
+            animation: pulse-border 2s infinite;
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { border-color: #eab308; }
+            50% { border-color: #dc2626; }
+        }
+
+        .tree-instruction-text {
+            color: #991b1b;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .tree-instruction-subtext {
+            color: #dc2626;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* === FIX #2: PROGRESS BAR === */
+        .shake-progress-container {
+            margin-bottom: 20px;
+        }
+
+        .shake-progress {
+            width: 100%;
+            height: 14px;
+            background: #fde68a;
+            border-radius: 10px;
+            border: 3px solid #eab308;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .shake-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #dc2626, #b91c1c, #dc2626);
+            background-size: 200% 100%;
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 15px rgba(220, 38, 38, 0.6);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .progress-label {
+            text-align: center;
+            color: #991b1b;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        /* === FIX #3: LARGER TREE CONTAINER === */
+        .tree-container {
+            position: relative;
+            width: 100%;
+            min-height: 440px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            margin: 20px 0;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s;
+            border: 3px dashed transparent;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        /* === FIX #4: HOVER EFFECT === */
+        .tree-container:hover {
+            background: rgba(254, 243, 199, 0.3);
+            border-color: rgba(234, 179, 8, 0.5);
+            transform: scale(1.02);
+        }
+
+        .tree-container::after {
+            content: '👆 Nhấp vào đây';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            background: #dc2626;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            white-space: nowrap;
+        }
+
+        .tree-container:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            animation: hint-bounce 1s infinite;
+        }
+
+        @keyframes hint-bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        .tree-container:active {
+            transform: scale(0.98);
+        }
+
+        .tree-wrapper {
+            position: relative;
+            transform-origin: bottom center;
+        }
+
+        /* === FIX #5: BETTER SHAKE ANIMATION === */
+        .tree-wrapper.shake-left {
+            animation: shake-left 0.4s ease-in-out;
+        }
+
+        .tree-wrapper.shake-right {
+            animation: shake-right 0.4s ease-in-out;
+        }
+
+        @keyframes shake-left {
+            0% { transform: rotate(0deg); }
+            15% { transform: rotate(-12deg) scale(1.02); }
+            30% { transform: rotate(-8deg); }
+            50% { transform: rotate(-10deg); }
+            70% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        @keyframes shake-right {
+            0% { transform: rotate(0deg); }
+            15% { transform: rotate(12deg) scale(1.02); }
+            30% { transform: rotate(8deg); }
+            50% { transform: rotate(10deg); }
+            70% { transform: rotate(5deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .tree-svg {
+            width: 240px;
+            height: 390px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+        }
+
+        /* Leaf shake effect */
+        .tree-wrapper.shake-left .tree-svg ellipse,
+        .tree-wrapper.shake-right .tree-svg ellipse {
+            animation: leaf-shake 0.4s ease-in-out;
+        }
+
+        @keyframes leaf-shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(8deg) scale(1.08); }
+            75% { transform: rotate(-8deg) scale(1.08); }
+        }
+
+        .envelope-on-tree {
+            position: absolute;
+            font-size: 38px;
+            animation: sway 3s ease-in-out infinite;
+            cursor: pointer;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+            transition: transform 0.2s;
+        }
+
+        .envelope-on-tree:hover {
+            transform: scale(1.2) !important;
+            filter: drop-shadow(0 6px 12px rgba(220, 38, 38, 0.4));
+        }
+
+        .envelope-on-tree:nth-child(1) { top: 45px; left: 35px; animation-delay: 0s; }
+        .envelope-on-tree:nth-child(2) { top: 95px; right: 30px; animation-delay: 0.5s; }
+        .envelope-on-tree:nth-child(3) { top: 145px; left: 40px; animation-delay: 1s; }
+        .envelope-on-tree:nth-child(4) { top: 195px; right: 35px; animation-delay: 1.5s; }
+        .envelope-on-tree:nth-child(5) { top: 245px; left: 50px; animation-delay: 2s; }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-8deg) translateX(-2px); }
+            50% { transform: rotate(8deg) translateX(2px); }
+        }
+
+        .falling-envelope {
+            position: fixed;
+            font-size: 56px;
+            pointer-events: none;
+            z-index: 1000;
+            filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.4));
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Result Screen */
+        .result-container {
+            text-align: center;
+        }
+
+        .result-icon {
+            font-size: 90px;
+            margin-bottom: 24px;
+            animation: bounce-in 0.6s ease-out;
+        }
+
+        @keyframes bounce-in {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1.2) rotate(180deg); }
+            100% { transform: scale(1) rotate(360deg); opacity: 1; }
+        }
+
+        .main-prize-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 20px;
+            padding: 28px;
+            border: 5px solid #eab308;
+            margin-bottom: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            animation: slide-up 0.5s ease-out 0.2s backwards;
+        }
+
+        @keyframes slide-up {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .main-prize-amount {
+            font-size: 52px;
+            font-weight: bold;
+            color: #b91c1c;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: number-pop 0.5s ease-out 0.4s backwards;
+        }
+
+        @keyframes number-pop {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .plus-divider {
+            font-size: 36px;
+            color: #dc2626;
+            margin: 12px 0;
+            font-weight: bold;
+            animation: slide-up 0.5s ease-out 0.3s backwards;
+        }
+
+        .fun-prize-box {
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            border-radius: 20px;
+            padding: 24px;
+            border: 5px solid #ec4899;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            animation: slide-up 0.5s ease-out 0.4s backwards;
+        }
+
+        .fun-prize-content {
+            font-size: 36px;
+            font-weight: bold;
+            color: #be185d;
+            margin: 14px 0;
+            line-height: 1.4;
+        }
+
+        .fun-prize-description {
+            font-size: 14px;
+            color: #6b7280;
+            font-style: italic;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: white;
+            font-weight: bold;
+            padding: 18px 24px;
+            border-radius: 14px;
+            border: none;
+            font-size: 19px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px -5px rgba(220, 38, 38, 0.5);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(220, 38, 38, 0.6);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .submit-btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .footer {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 3px solid #fbbf24;
+            text-align: center;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* === FIX #10: LOADING SCREEN === */
+        .loading-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .loading-envelope {
+            font-size: 80px;
+            animation: rotate-bounce 1.5s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes rotate-bounce {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-15deg) scale(1.1); }
+            50% { transform: rotate(0deg) scale(1); }
+            75% { transform: rotate(15deg) scale(1.1); }
+        }
+
+        .loading-text {
+            color: #b91c1c;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .loading-dots {
+            display: inline-flex;
+            gap: 8px;
+        }
+
+        .loading-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #dc2626;
+            animation: loading-dot 1.4s infinite;
+        }
+
+        .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes loading-dot {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1.3); opacity: 1; }
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+                align-items: flex-start; /* Start from top instead of center */
+                padding-top: 20px;
+            }
+            
+            .game-container {
+                padding: 24px 20px;
+                border-width: 6px;
+                max-height: none; /* Allow full height on mobile */
+                margin: 10px 0; /* Add margin for better scroll */
+            }
+            
+            .title {
+                font-size: 22px;
+            }
+            
+            .tree-svg {
+                width: 260px;
+                height: 400px;
+            }
+            
+            .tree-container {
+                min-height: 450px;
+            }
+            
+            .envelope-on-tree {
+                font-size: 42px;
+            }
+            
+            .main-prize-amount {
+                font-size: 44px;
+            }
+            
+            .fun-prize-content {
+                font-size: 30px;
+            }
+
+            .tree-container::after {
+                font-size: 14px;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sparkles Background -->
+    <div class="sparkles" id="sparkles"></div>
+
+    <div class="game-container">
+        <!-- Logo -->
+        <div class="logo">
+            <div class="logo-badge">iNET</div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">🧧 BỐC THĂM MỪNG TUỔI ĐẦU NĂM 🧧</h1>
+            <p class="subtitle">Chúc mừng năm mới - An khang thịnh vượng</p>
+        </div>
+
+        <!-- Start Screen (No Email Required) -->
+        <div id="start-screen">
+            <div style="text-align: center; margin-bottom: 28px;">
+                <div style="font-size: 80px; margin-bottom: 20px; animation: bounce-icon 2s infinite;">
+                    🧧
+                </div>
+                <h2 style="font-size: 24px; color: #b91c1c; font-weight: bold; margin-bottom: 12px;">
+                    Chào mừng bạn đến với
+                </h2>
+                <h3 style="font-size: 28px; color: #dc2626; font-weight: bold; margin-bottom: 16px;">
+                    Bốc thăm mừng tuổi đầu năm!
+                </h3>
+                <p style="color: #6b7280; font-size: 16px; line-height: 1.6; margin-bottom: 24px;">
+                    Nhấn nút bên dưới để bắt đầu chơi và nhận quà may mắn từ iNET
+                </p>
+            </div>
+
+            <button type="button" id="start-game-btn" class="submit-btn">
+                🎁 BẮT ĐẦU CHƠI NGAY
+            </button>
+        </div>
+
+        <style>
+            @keyframes bounce-icon {
+                0%, 100% { transform: translateY(0) rotate(-5deg); }
+                50% { transform: translateY(-20px) rotate(5deg); }
+            }
+        </style>
+
+        <!-- Tree Shaking Screen -->
+        <div id="tree-screen" class="hidden">
+            <!-- FIX #1: Instruction Box -->
+            <div class="tree-instruction">
+                <p class="tree-instruction-text">👆 Nhấp vào cây để rung lì xì!</p>
+                <p class="tree-instruction-subtext">Rung nhiều lần để lì xì rơi xuống 🧧</p>
+            </div>
+
+            <!-- FIX #2: Progress Bar -->
+            <div class="shake-progress-container">
+                <div class="shake-progress">
+                    <div class="shake-progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="progress-label" id="progress-label">Hãy rung cây! 0/? lần</p>
+            </div>
+
+            <div class="tree-container" id="tree-container">
+                <div class="tree-wrapper" id="tree-wrapper">
+                    <!-- Mai Tree SVG -->
+                    <svg class="tree-svg" viewBox="0 0 200 350" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="85" y="250" width="30" height="100" fill="#8B4513" rx="5"/>
+                        <path d="M100 250 Q60 220 40 180" stroke="#8B4513" stroke-width="8" fill="none" stroke-linecap="round"/>
+                        <path d="M100 250 Q140 220 160 180" stroke="#8B4513" stroke-width="8" fill="none" stroke-linecap="round"/>
+                        <path d="M100 240 Q50 200 30 150" stroke="#8B4513" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M100 240 Q150 200 170 150" stroke="#8B4513" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M100 230 Q70 180 50 120" stroke="#8B4513" stroke-width="5" fill="none" stroke-linecap="round"/>
+                        <path d="M100 230 Q130 180 150 120" stroke="#8B4513" stroke-width="5" fill="none" stroke-linecap="round"/>
+                        <path d="M100 220 Q80 160 60 100" stroke="#8B4513" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <path d="M100 220 Q120 160 140 100" stroke="#8B4513" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <path d="M100 210 Q90 140 85 80" stroke="#8B4513" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <path d="M100 210 Q110 140 115 80" stroke="#8B4513" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        
+                        <circle cx="45" cy="180" r="8" fill="#FFD700" opacity="0.9"/>
+                        <circle cx="155" cy="180" r="8" fill="#FFD700" opacity="0.9"/>
+                        <circle cx="35" cy="150" r="7" fill="#FFD700" opacity="0.9"/>
+                        <circle cx="165" cy="150" r="7" fill="#FFD700" opacity="0.9"/>
+                        <circle cx="55" cy="120" r="8" fill="#FFD700" opacity="0.9"/>
+                        <circle cx="145" cy="120" r="8" fill="#FFD700" opacity="0.9"/>
+                        <circle cx="65" cy="100" r="7" fill="#FFD700" opacity="0.9"/>
+                        <circle cx="135" cy="100" r="7" fill="#FFD700" opacity="0.9"/>
+                        <circle cx="90" cy="80" r="8" fill="#FFD700" opacity="0.9"/>
+                        <circle cx="110" cy="80" r="8" fill="#FFD700" opacity="0.9"/>
+                        
+                        <ellipse cx="40" cy="190" rx="12" ry="8" fill="#90EE90" opacity="0.7" transform="rotate(-30 40 190)"/>
+                        <ellipse cx="160" cy="190" rx="12" ry="8" fill="#90EE90" opacity="0.7" transform="rotate(30 160 190)"/>
+                        <ellipse cx="30" cy="160" rx="10" ry="7" fill="#90EE90" opacity="0.7" transform="rotate(-40 30 160)"/>
+                        <ellipse cx="170" cy="160" rx="10" ry="7" fill="#90EE90" opacity="0.7" transform="rotate(40 170 160)"/>
+                        <ellipse cx="50" cy="130" rx="11" ry="7" fill="#90EE90" opacity="0.7" transform="rotate(-25 50 130)"/>
+                        <ellipse cx="150" cy="130" rx="11" ry="7" fill="#90EE90" opacity="0.7" transform="rotate(25 150 130)"/>
+                        <ellipse cx="85" cy="90" rx="10" ry="7" fill="#90EE90" opacity="0.7" transform="rotate(-15 85 90)"/>
+                        <ellipse cx="115" cy="90" rx="10" ry="7" fill="#90EE90" opacity="0.7" transform="rotate(15 115 90)"/>
+                    </svg>
+                    
+                    <div class="envelope-on-tree" data-index="0">🧧</div>
+                    <div class="envelope-on-tree" data-index="1">🧧</div>
+                    <div class="envelope-on-tree" data-index="2">🧧</div>
+                    <div class="envelope-on-tree" data-index="3">🧧</div>
+                    <div class="envelope-on-tree" data-index="4">🧧</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="hidden">
+            <div class="loading-screen">
+                <div class="loading-envelope">🧧</div>
+                <p class="loading-text">Đang chuẩn bị quà tặng...</p>
+                <div class="loading-dots">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden">
+            <div class="result-container">
+                <div class="result-icon">🎉</div>
+
+                <div class="main-prize-box">
+                    <p style="font-size: 15px; color: #374151; margin-bottom: 6px; font-weight: 600;">🎊 Lì xì may mắn 🎊</p>
+                    <p class="main-prize-amount">500.000đ</p>
+                    <p style="color: #059669; font-weight: 600; font-size: 14px; margin-top: 6px;">💰 Lộc xuân về tài khoản</p>
+                </div>
+
+                <div class="plus-divider">+</div>
+
+                <div class="fun-prize-box">
+                    <p style="font-size: 14px; color: #831843; margin-bottom: 8px; font-weight: 600;">🎁 Quà tặng kèm theo</p>
+                    <p id="fun-prize-content" class="fun-prize-content"></p>
+                    <p id="fun-prize-description" class="fun-prize-description"></p>
+                </div>
+
+                <button type="button" id="play-again-btn" class="submit-btn">
+                    🔄 Chơi lại
+                </button>
+                <p style="text-align: center; color: #6b7280; font-size: 13px; margin-top: 12px; font-style: italic;">
+                    Bấm chơi lại để tiếp tục vui vẻ! 🎉
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © 2026 iNET - Made with ❤️ for Tết Bính Ngọ
+        </div>
+    </div>
+
+    <script>
+        const FUN_PRIZES = [
+            // 1 giải đặc biệt
+            { 
+                icon: '🎁', 
+                label: '+60 phút nghỉ phép trong tháng',
+                description: 'Bạn được cộng thêm 1 giờ nghỉ phép! Dành thời gian cho bản thân nào! 🌟',
+                weight: 1
+            },
+            { 
+                icon: '🎁', 
+                label: '+30 phút nghỉ phép trong tháng',
+                description: 'Thêm nửa giờ nghỉ phép để thư giãn và nạp năng lượng! ☕',
+                weight: 1
+            },
+            
+            // 3 giải
+            { 
+                icon: '⏰', 
+                label: '+15 phút nghỉ phép trong tháng',
+                description: 'Thêm 15 phút nghỉ ngơi cho một ngày làm việc thoải mái hơn!',
+                weight: 3
+            },
+            { 
+                icon: '👏', 
+                label: '+1 tràng pháo tay từ mọi người',
+                description: 'Cả team sẽ vỗ tay chúc mừng bạn! Thật tuyệt vời! 🎉',
+                weight: 3
+            },
+            { 
+                icon: '🤗', 
+                label: '+1 cái ôm năng lượng từ bạn dành cho một người bất kỳ',
+                description: 'Chia sẻ năng lượng tích cực với đồng nghiệp! Hãy trao đi yêu thương! 💝',
+                weight: 3
+            },
+            
+            // 6 giải
+            { 
+                icon: '🎁', 
+                label: '+1 món quà bất ngờ',
+                description: 'Gói bánh, gói kẹo, gói trà... từ đồ pantry. Nhận quà liền tay! 🍬',
+                weight: 6
+            },
+            
+            // 2 giải
+            { 
+                icon: '💼', 
+                label: 'Chúc bạn năm mới "Công việc hanh thông, họp hành ngắn gọn"',
+                description: 'Mọi dự án đều suôn sẻ, meeting hiệu quả! 🚀',
+                weight: 2
+            },
+            { 
+                icon: '🌸', 
+                label: 'Bính Ngọ năm mới ghé thăm, Chúc bạn hạnh phúc quanh năm đủ đầy',
+                description: 'Ước mơ từng bước dựng xây, Thành công gõ cửa, vận may theo cùng. 🎋',
+                weight: 2
+            },
+            { 
+                icon: '💡', 
+                label: 'Thông điệp đầu năm: Việc khó hoá dễ – việc dễ hoá nhanh',
+                description: 'Năng suất tăng cao, công việc trơn tru! ⚡',
+                weight: 2
+            },
+            { 
+                icon: '🧘', 
+                label: 'Thông điệp đầu năm: Tâm vững thì việc gì cũng thành',
+                description: 'Giữ tâm bình an, mọi việc thuận lợi! 🙏',
+                weight: 2
+            },
+            
+            // 3 giải
+            { 
+                icon: '✨', 
+                label: 'Chúc bạn Tinh thần thoải mái – công việc hanh thông',
+                description: 'Ngày nào cũng ổn, mỗi ngày đều là ngày tốt lành! 😊',
+                weight: 3
+            },
+            { 
+                icon: '💰', 
+                label: 'Chúc bạn Lương thưởng rủng rỉnh, tinh thần phơi phới',
+                description: 'Tài chính dồi dào, cuộc sống sung túc! 💸',
+                weight: 3
+            },
+            { 
+                icon: '🐴', 
+                label: 'Năm mới Bính Ngọ đã sang, Chúc bạn sức khỏe, an khang mỗi ngày',
+                description: 'Công danh thuận lợi đủ đầy, Niềm vui theo gió xuân bay ngập tràn. 🌺',
+                weight: 3
+            },
+            { 
+                icon: '🎯', 
+                label: 'Thông điệp đầu năm: Tài lộc đến từ sự bền bỉ',
+                description: 'Kiên trì nỗ lực, thành công sẽ đến! 💪',
+                weight: 3
+            },
+            { 
+                icon: '🌟', 
+                label: 'Thông điệp đầu năm: Dám thử sẽ có kết quả tốt đẹp',
+                description: 'Dũng cảm bước ra khỏi vùng an toàn, cơ hội đang chờ đón! 🚀',
+                weight: 2
+            }
+        ];
+
+        let selectedFunPrize = null;
+        let clickCount = 0;
+        let requiredClicks = 0;
+
+        function showScreen(screenName) {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('tree-screen').classList.add('hidden');
+            document.getElementById('loading-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById(screenName).classList.remove('hidden');
+        }
+
+        function getRandomFunPrize() {
+            // Calculate total weight
+            const totalWeight = FUN_PRIZES.reduce((sum, prize) => sum + prize.weight, 0);
+            
+            // Random number between 0 and totalWeight
+            let random = Math.random() * totalWeight;
+            
+            // Find the prize based on weight
+            for (let prize of FUN_PRIZES) {
+                if (random < prize.weight) {
+                    return prize;
+                }
+                random -= prize.weight;
+            }
+            
+            // Fallback (should never reach here)
+            return FUN_PRIZES[0];
+        }
+
+        // === FIX #8: MORE SPARKLES ===
+        function createSparkles() {
+            const container = document.getElementById('sparkles');
+            const sparkleEmojis = ['✨', '🌟', '⭐', '💫', '🎊', '🎉', '🧧'];
+            
+            for (let i = 0; i < 40; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 10 + 's';
+                sparkle.style.animationDuration = (8 + Math.random() * 8) + 's';
+                sparkle.style.fontSize = (16 + Math.random() * 20) + 'px';
+                container.appendChild(sparkle);
+            }
+        }
+
+        function shakeTree() {
+            const treeWrapper = document.getElementById('tree-wrapper');
+            
+            clickCount++;
+            
+            // Update progress bar
+            const progress = (clickCount / requiredClicks) * 100;
+            document.getElementById('progress-fill').style.width = Math.min(progress, 100) + '%';
+            document.getElementById('progress-label').textContent = `Tiếp tục rung! ${clickCount}/${requiredClicks} lần`;
+            
+            const shakeClass = clickCount % 2 === 0 ? 'shake-right' : 'shake-left';
+            treeWrapper.classList.add(shakeClass);
+            
+            setTimeout(() => {
+                treeWrapper.classList.remove(shakeClass);
+            }, 400);
+            
+            if (clickCount >= requiredClicks) {
+                document.getElementById('tree-container').style.pointerEvents = 'none';
+                document.getElementById('progress-label').textContent = '🎉 Lì xì đang rơi!';
+                setTimeout(() => {
+                    dropEnvelope();
+                }, 500);
+            }
+        }
+
+        // === FIX #6: CONFETTI EFFECT ===
+        function createConfetti(leftPos, bottomPos) {
+            const confettiEmojis = ['✨', '🎊', '🎉', '⭐', '💫'];
+            for (let i = 0; i < 25; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+                confetti.style.left = leftPos;
+                confetti.style.bottom = bottomPos;
+                confetti.style.fontSize = (20 + Math.random() * 16) + 'px';
+                document.body.appendChild(confetti);
+                
+                const angle = (Math.random() * 360) * Math.PI / 180;
+                const velocity = 4 + Math.random() * 5;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                
+                let x = 0, y = 0, rotation = 0;
+                const confettiAnim = setInterval(() => {
+                    y += vy;
+                    x += vx;
+                    rotation += 10;
+                    confetti.style.transform = `translate(${x}px, ${-y}px) rotate(${rotation}deg)`;
+                    confetti.style.opacity = Math.max(0, 1 - (y / 250));
+                    
+                    if (y > 250) {
+                        clearInterval(confettiAnim);
+                        confetti.remove();
+                    }
+                }, 16);
+            }
+        }
+
+        function dropEnvelope() {
+            const envelopes = document.querySelectorAll('.envelope-on-tree');
+            const randomIndex = Math.floor(Math.random() * envelopes.length);
+            const selectedEnvelope = envelopes[randomIndex];
+            
+            const rect = selectedEnvelope.getBoundingClientRect();
+            
+            const fallingEnvelope = document.createElement('div');
+            fallingEnvelope.className = 'falling-envelope';
+            fallingEnvelope.textContent = '🧧';
+            fallingEnvelope.style.left = rect.left + 'px';
+            fallingEnvelope.style.top = rect.top + 'px';
+            document.body.appendChild(fallingEnvelope);
+            
+            selectedEnvelope.style.opacity = '0';
+            
+            let rotation = 0;
+            let top = rect.top;
+            let velocity = 0;
+            const gravity = 1;
+            const targetBottom = 150;
+            
+            const fallInterval = setInterval(() => {
+                velocity += gravity;
+                top += velocity;
+                rotation += 18;
+                
+                fallingEnvelope.style.top = top + 'px';
+                fallingEnvelope.style.transform = `rotate(${rotation}deg)`;
+                
+                if (top >= window.innerHeight - targetBottom) {
+                    clearInterval(fallInterval);
+                    
+                    // Confetti explosion
+                    createConfetti(fallingEnvelope.style.left, targetBottom + 'px');
+                    
+                    // Enlarge envelope
+                    fallingEnvelope.style.transition = 'all 0.5s ease-out';
+                    fallingEnvelope.style.fontSize = '90px';
+                    fallingEnvelope.style.transform = 'rotate(0deg) scale(1)';
+                    
+                    setTimeout(() => {
+                        fallingEnvelope.remove();
+                        showScreen('loading-screen');
+                        
+                        setTimeout(() => {
+                            showResult();
+                        }, 1500);
+                    }, 800);
+                }
+            }, 16);
+        }
+
+        function showResult() {
+            selectedFunPrize = getRandomFunPrize();
+            document.getElementById('fun-prize-content').textContent = selectedFunPrize.icon + ' ' + selectedFunPrize.label;
+            document.getElementById('fun-prize-description').textContent = selectedFunPrize.description;
+            showScreen('result-screen');
+        }
+
+        // Start game button - no email required
+        document.getElementById('start-game-btn').addEventListener('click', function() {
+            requiredClicks = 3 + Math.floor(Math.random() * 3); // 3-5 clicks
+            clickCount = 0;
+            
+            document.getElementById('progress-fill').style.width = '0%';
+            document.getElementById('progress-label').textContent = `Hãy rung cây! 0/${requiredClicks} lần`;
+            
+            showScreen('tree-screen');
+        });
+
+        document.getElementById('tree-container').addEventListener('click', shakeTree);
+
+        document.getElementById('play-again-btn').addEventListener('click', function() {
+            // Reset envelopes visibility
+            document.querySelectorAll('.envelope-on-tree').forEach(env => {
+                env.style.opacity = '1';
+            });
+            
+            // Reset tree click
+            document.getElementById('tree-container').style.pointerEvents = 'auto';
+            
+            // Back to start screen
+            showScreen('start-screen');
+        });
+
+        // Initialize
+        createSparkles();
+    </script>
+</body>
+</html>
